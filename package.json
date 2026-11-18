@@ -3,6 +3,7 @@
   "displayName": "GPS (NMEA over UART)",
   "minEngine": "0.40.0",
   "buildDefine": "DEKI_PACKAGE_GPS",
+  "deviceNeeds": ["gps"],
   "requires": [
     "deki-http",
     "deki-uart"
