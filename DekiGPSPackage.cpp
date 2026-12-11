@@ -22,7 +22,7 @@ using namespace DekiGps;
 
 extern "C"
 {
-    DEKI_GPS_API int DekiGPSEnsureRegistered(void)
+    DEKI_GPS_API int DekiGPSEnsureRegistered()
     {
         if (s_GPSRegistered)
         {
@@ -33,11 +33,11 @@ extern "C"
         return ::DekiGPSGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki GPS Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -45,11 +45,11 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_GPSRegistered = false;
         NEO6MGPSComponent::StopUpdates();
@@ -65,7 +65,7 @@ extern "C"
         // on purpose, as NEO6MGPSComponent does.
         DekiGPS::SetCurrent(nullptr);
     }
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiGPSGetAutoComponentCount();
     }
@@ -73,7 +73,7 @@ extern "C"
     {
         return ::DekiGPSGetAutoComponentMeta(index);
     }
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiGPSEnsureRegistered();
     }

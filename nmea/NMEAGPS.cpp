@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <cmath>
+#include <iterator>
 
 namespace DekiGps
 {
@@ -17,7 +18,7 @@ constexpr float kFixStaleAfterSeconds = 5.0f;
 // The speeds tried when the configured one is 0, most likely first: 9600 is
 // what most modules ship at (NEO-6M, L76K), 38400 the u-blox M10's.
 constexpr uint32_t kBaudCandidates[] = { 9600, 38400, 115200, 57600, 4800 };
-constexpr int kBaudCandidateCount = sizeof(kBaudCandidates) / sizeof(kBaudCandidates[0]);
+constexpr int kBaudCandidateCount = std::size(kBaudCandidates);
 
 // A module sends at least one sentence a second, so two seconds of silence
 // or garbage at a speed means it is not that one.
